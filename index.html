@@ -1,0 +1,17 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boîte à outils</title>
+<style>:root{color-scheme:light dark}body{max-width:560px;margin:auto;padding:16px;font:17px system-ui}section{border:1px solid #888;border-radius:12px;padding:14px;margin:14px 0}h2{margin-top:0;font-size:20px}input,textarea,button{font:inherit;box-sizing:border-box;padding:9px;border-radius:8px;border:1px solid #888;margin:4px 0}textarea{width:100%}input[type=number]{width:120px}button{cursor:pointer}output{display:block;font-weight:700;overflow-wrap:anywhere}</style></head><body>
+<h1>Boîte à outils</h1><p>Des outils gratuits pour l’école et la vie de tous les jours.</p>
+<section><h2>Moyenne des notes</h2><input id="notes" placeholder="12 15,5 9"><output id="moy"></output></section>
+<section><h2>Prix après réduction</h2><input id="prix" type="number" min="0" placeholder="Prix (€)"> <input id="red" type="number" min="0" max="100" placeholder="Réduction (%)"><output id="final"></output></section>
+<section><h2>Tirage au sort</h2><textarea id="noms" rows="3" placeholder="Un choix par ligne"></textarea><button id="tirer">Tirer au sort</button><output id="gagnant"></output></section>
+<section><h2>Compteur de mots</h2><textarea id="texte" rows="4" placeholder="Colle ton texte"></textarea><output id="mots">0 mot</output></section>
+<section><h2>Mot de passe solide</h2><button id="gen">Créer un mot de passe</button><output id="mdp"></output></section>
+<script>
+const $=id=>document.getElementById(id);
+$("notes").oninput=()=>{const n=$("notes").value.trim().split(/[\s;]+/).filter(Boolean).map(v=>Number(v.replace(",",".")));$("moy").textContent=n.length?(n.every(Number.isFinite)?"Moyenne : "+(n.reduce((a,b)=>a+b)/n.length).toFixed(2):"Écris seulement des nombres séparés par des espaces."):""};
+function prix(){const p=$("prix").value,r=$("red").value;$("final").textContent=p&&r?"Tu paies "+(p*(1-r/100)).toFixed(2)+" €":""}
+$("prix").oninput=$("red").oninput=prix;
+$("tirer").onclick=()=>{const l=$("noms").value.split("\n").map(s=>s.trim()).filter(Boolean);$("gagnant").textContent=l.length?l[Math.floor(Math.random()*l.length)]:"Ajoute au moins un choix."};
+$("texte").oninput=()=>{const n=$("texte").value.split(/\s+/).filter(Boolean).length;$("mots").textContent=n+(n>1?" mots":" mot")};
+$("gen").onclick=()=>{const c="abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!?@#",a=new Uint32Array(16);crypto.getRandomValues(a);$("mdp").textContent=Array.from(a,x=>c[x%c.length]).join("")};
+</script></body></html>
